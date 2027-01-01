@@ -1,0 +1,578 @@
+/* =========================================================
+   PESTSHIELD — Products & Product Detail Stylesheet
+   Extends style.css — do NOT use standalone
+   ========================================================= */
+
+/* ─── SHARED PAGE HERO ─── */
+.page-hero {
+  position: relative;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  padding-top: 84px;
+}
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('../https://images.pexels.com/photos/4176415/pexels-photo-4176415.jpeg?auto=compress&cs=tinysrgb&w=1600');
+  background-size: cover;
+  background-position: center 40%;
+}
+.page-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(15,35,84,0.92) 0%,
+    rgba(15,35,84,0.80) 55%,
+    rgba(15,35,84,0.96) 100%
+  );
+}
+.page-hero-content {
+  position: relative;
+  max-width: 700px;
+  padding: 0 24px;
+  animation: fadeInUp 0.85s ease both;
+}
+.page-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 8vw, 80px);
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+.page-hero-sub {
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.62);
+  line-height: 1.75;
+  max-width: 560px;
+  margin: 0 auto 22px;
+}
+.hero-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(125,182,28,0.12);
+  border: 1px solid rgba(125,182,28,0.35);
+  border-radius: 4px;
+  padding: 11px 20px;
+}
+.hero-brand-badge span {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--green-light);
+}
+.brand-logo {
+  height: 20px;
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+
+/* "Powered by PestShield" — prominent eyebrow override */
+.brand-eyebrow {
+  font-family: var(--font-display) !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.22em !important;
+  color: var(--green-light) !important;
+}
+.brand-eyebrow::before { display: none !important; }
+
+/* Inline PestShield name emphasis in body text */
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.08em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--green-dark);
+  text-transform: uppercase;
+}
+
+/* ─── BREADCRUMB ─── */
+.breadcrumb {
+  background: var(--bg-light);
+  border-bottom: 1px solid var(--border);
+}
+.breadcrumb-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.breadcrumb-inner a {
+  color: var(--navy);
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.breadcrumb-inner a:hover { color: var(--green); }
+.breadcrumb-sep { opacity: 0.4; }
+.breadcrumb-current { color: var(--green); font-weight: 600; }
+
+/* ══════════════════════════════════════════════
+   PRODUCTS GRID PAGE  (products.html)
+══════════════════════════════════════════════ */
+.products-grid-section {
+  background: var(--bg-light);
+  padding: 72px 24px 80px;
+}
+.products-grid-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+.products-grid-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+/* Alternate background for second category section */
+.products-grid-section--alt {
+  background: var(--bg-white);
+}
+
+/* ─── SECTION DIVIDER BAND ─── */
+.products-section-divider {
+  background: var(--navy);
+  padding: 0;
+}
+.products-section-divider-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 36px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(125,182,28,0.4), transparent);
+}
+.divider-icon {
+  font-size: 20px;
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+/* ─── OTHER PRODUCTS CARD VARIANT ─── */
+/* Slightly different accent to distinguish from PestShield cards */
+.prod-card--other:hover {
+  border-color: var(--navy-mid);
+}
+.prod-card-cat--other {
+  background: var(--forest, #1a3028);
+  color: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.prod-card-brand--other {
+  color: var(--navy);
+}
+.prod-card-brand--other::before {
+  background: var(--navy);
+}
+
+/* 4-column on large, 2 on tablet, 1 on mobile */
+.products-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* Individual card */
+.prod-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+.prod-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--green);
+}
+
+/* Image area */
+.prod-card-img {
+  background: var(--bg-light);
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 220px;
+  overflow: hidden;
+  position: relative;
+}
+.prod-card-img img {
+  max-width: 100%;
+  max-height: 172px;
+  object-fit: contain;
+  transition: transform 0.45s ease;
+}
+.prod-card:hover .prod-card-img img { transform: scale(1.06); }
+
+/* Category pill */
+.prod-card-cat {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--navy);
+  color: var(--green-light);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(125,182,28,0.3);
+}
+
+/* Card footer */
+.prod-card-body {
+  padding: 18px 20px 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+.prod-card-brand {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.prod-card-brand::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background: var(--green);
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+.prod-card-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.prod-card-tagline {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  flex: 1;
+  margin-bottom: 14px;
+}
+.prod-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green-dark);
+  transition: color 0.2s, gap 0.2s;
+  margin-top: auto;
+}
+.prod-card-cta::after { content: '→'; transition: transform 0.2s; }
+.prod-card:hover .prod-card-cta { color: var(--navy); gap: 10px; }
+.prod-card:hover .prod-card-cta::after { transform: translateX(3px); }
+
+/* ── 7th card: span 2 columns to centre it in a row of 4 ── */
+/* We have 7 cards: row1 = 4, row2 = 3 → we'll let it flow naturally, centred via grid auto */
+.products-card-grid .prod-card:nth-child(5) { grid-column: span 1; }
+.products-card-grid .prod-card:nth-child(6) { grid-column: span 1; }
+.products-card-grid .prod-card:nth-child(7) { grid-column: span 1; }
+/* Put last 3 centred: wrap them in a sub-row via JS, or use a simple approach */
+
+/* ══════════════════════════════════════════════
+   PRODUCT DETAIL PAGE  (product-*.html)
+══════════════════════════════════════════════ */
+.product-detail-section {
+  background: var(--bg-white);
+  padding: 72px 24px 80px;
+}
+.product-detail-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 72px;
+  align-items: start;
+}
+
+/* Left: image + thumbnails */
+.pd-image-col {}
+.pd-main-img-wrap {
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+  overflow: hidden;
+  position: relative;
+}
+.pd-main-img-wrap img {
+  max-width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  transition: transform 0.5s ease;
+}
+.pd-main-img-wrap:hover img { transform: scale(1.04); }
+.pd-ghost-num {
+  position: absolute;
+  bottom: -12px;
+  right: 8px;
+  font-family: var(--font-display);
+  font-size: 110px;
+  font-weight: 700;
+  color: rgba(125,182,28,0.06);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+.pd-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.2s;
+  margin-top: 8px;
+}
+.pd-back-link:hover { color: var(--green); }
+.pd-back-link::before { content: '←'; }
+
+/* Right: info */
+.pd-info-col {}
+.pd-brand-label {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.pd-brand-label::before {
+  content: '';
+  display: inline-block;
+  width: 30px;
+  height: 3px;
+  background: var(--green);
+  border-radius: 1px;
+}
+/* Other-products brand label variant — navy accent instead of green */
+.pd-brand-label--other {
+  color: var(--navy);
+}
+.pd-brand-label--other::before {
+  background: var(--navy);
+}
+.pd-name {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.5vw, 48px);
+  font-weight: 700;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  margin-bottom: 8px;
+}
+.pd-name .size-tag { color: var(--green); font-weight: 400; }
+.pd-tagline {
+  font-size: 15px;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+  margin-bottom: 18px;
+}
+.pd-divider {
+  width: 48px; height: 3px;
+  background: var(--green);
+  border-radius: 2px;
+  margin-bottom: 22px;
+}
+.pd-description {
+  font-size: 14.5px;
+  line-height: 1.88;
+  color: var(--text-muted);
+  margin-bottom: 30px;
+}
+
+/* Specs table */
+.pd-specs {
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+.pd-spec-row {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.pd-spec-row:last-child { border-bottom: none; }
+.pd-spec-row:hover { background: rgba(125,182,28,0.04); }
+.pd-spec-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+  padding: 11px 14px;
+  border-right: 1px solid var(--border);
+  background: rgba(28,58,120,0.03);
+}
+.pd-spec-value {
+  font-size: 13px;
+  color: var(--text-body);
+  padding: 11px 14px;
+}
+
+/* Benefits */
+.pd-benefits { margin-bottom: 30px; }
+.pd-benefits h5 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 14px;
+}
+.pd-benefits ul { display: flex; flex-direction: column; gap: 9px; }
+.pd-benefits ul li {
+  font-size: 13.5px;
+  color: var(--text-body);
+  padding-left: 22px;
+  position: relative;
+  line-height: 1.65;
+}
+.pd-benefits ul li::before {
+  content: '✔';
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-size: 11px;
+  top: 3px;
+  font-weight: 700;
+}
+
+/* CTA row */
+.pd-cta-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.pd-cta-row .btn-primary::after { content: ' →'; }
+.pd-nav-pills {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.pd-nav-pill {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 7px 14px;
+  border-radius: 20px;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.pd-nav-pill:hover {
+  border-color: var(--green);
+  color: var(--green-dark);
+  background: rgba(125,182,28,0.06);
+}
+
+/* CTA strip */
+.products-cta-strip {
+  background: var(--navy);
+  border-top: 3px solid var(--green);
+  border-bottom: 3px solid var(--green);
+  padding: 56px 24px;
+}
+.cta-strip-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.cta-strip-text h3 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 7px;
+}
+.cta-strip-text p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.7;
+  max-width: 500px;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1100px) {
+  .products-card-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 800px) {
+  .products-card-grid { grid-template-columns: repeat(2, 1fr); }
+  .product-detail-inner { grid-template-columns: 1fr; gap: 40px; }
+  .pd-main-img-wrap { min-height: 300px; padding: 20px; }
+}
+@media (max-width: 520px) {
+  .products-card-grid { grid-template-columns: 1fr; }
+  .page-hero { height: 300px; }
+  .cta-strip-inner { flex-direction: column; text-align: center; }
+}
